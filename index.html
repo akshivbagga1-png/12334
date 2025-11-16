@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Apology Quiz</title>
+
+  <style>
+
+    body, html {margin:0;padding:0;font-family:Arial;background:#28a745;color:white;}
+
+    #coverPage {height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;}
+
+    #coverPage h1 {font-size:55px;margin-bottom:25px;}
+
+    #instructionsList {font-size:20px;text-align:left;max-width:600px;margin:0 auto 35px auto;}
+
+    #startQuizBtn {background:white;color:#28a745;border:none;border-radius:30px;padding:18px 50px;font-size:26px;cursor:pointer;}
+
+    #quizArea {background:#007BFF;border-radius:25px;padding:40px;font-size:24px;max-width:700px;margin:30px auto;display:none;text-align:center;}
+
+    button.optionBtn {background:white;color:#007BFF;border-radius:25px;border:none;padding:18px 50px;font-size:22px;margin:20px 10px;cursor:pointer;width:90%;}
+
+    #questionMedia {margin-top:25px;max-width:100%;height:320px;border-radius:15px;object-fit:contain;}
+
+    #apologyNoteDisplay {background:#007BFF;border-radius:25px;padding:40px;font-size:24px;max-width:700px;margin:30px auto;display:none;text-align:center;}
+
+    #sendForm {margin-top:30px;display:none;text-align:center;}
+
+    #sendForm button {padding:22px 60px;font-size:24px;background:#0056b3;border-radius:30px;color:white;border:none;cursor:pointer;}
+
+    #thankYou {display:none;text-align:center;margin-top:40px;font-size:26px;}
+
+  </style>
+
+</head>
+
+<body>  <div id="coverPage">
+
+    <h1>Ms. Designer</h1>
+
+    <ol id="instructionsList"></ol>
+
+    <button id="startQuizBtn">Start Quiz</button>
+
+  </div>  <div id="quizArea"></div>
+
+  <div id="apologyNoteDisplay"></div>  <form id="sendForm">
+
+    <button type="button" id="thankYouBtn">NEXT</button>
+
+  </form>  <div id="thankYou">Thank you for completing the quiz 💚</div><script>
+
+  const instructions = [
+
+    "Hi I hope you are doing well, please complete this small quiz.",
+
+    "I hope it lightens the mood and showcases my effort.",
+
+    "Don't think I am sending it very late — banana mein bahut time laga yrr.",
+
+    "I learned coding, took 4–5 days.",
+
+    "So I request you to have fun and don't think much.",
+
+    "You said words won't work so I took action.",
+
+    "There is a poem at the end, I hope you read it."
+
+  ];
+
+  const instructionsList = document.getElementById("instructionsList");
+
+  instructions.forEach(text => {
+
+    const li = document.createElement("li");
+
+    li.textContent = text;
+
+    instructionsList.appendChild(li);
+
+  });
+
+  const questions = [
+
+    {q:"One more chance?", o:["Yes (I was messing with you)","Akshiv you are stupid"], img:"https://i.pinimg.com/1200x/e7/d1/db/e7d1dbec370dc0e34d3dfb50704ed5df.jpg"},
+
+    {q:"Pretty Please (gussa chod de ab)", o:["Do more effort","Not yet"], img:"https://i.pinimg.com/736x/42/17/fa/4217faf0060c0ce3635a2ffa93532b6c.jpg"},
+
+    {q:"Have I made you feel seen & beautiful?", o:["Controlling emotions takes time","😒😑"], img:"https://i.pinimg.com/1200x/4e/59/b7/4e59b743d3c35b3bf115a11c73675f84.jpg"}
+
+  ];
+
+  let current = 0;
+
+  let answers = [];
+
+  const quizArea = document.getElementById("quizArea");
+
+  const apologyDiv = document.getElementById("apologyNoteDisplay");
+
+  document.getElementById("startQuizBtn").addEventListener("click", () => {
+
+    document.getElementById("coverPage").style.display = "none";
+
+    quizArea.style.display = "block";
+
+    showQ();
+
+  });
+
+  function showQ(){
+
+    let q = questions[current];
+
+    quizArea.innerHTML = `
+
+      <h3>${current+1}. ${q.q}</h3>
+
+      <button class='optionBtn' data-i='0'>A. ${q.o[0]}</button>
+
+      <button class='optionBtn' data-i='1'>B. ${q.o[1]}</button>
+
+      <img id='questionMedia' src='${q.img}'>`;
+
+    document.querySelectorAll('.optionBtn').forEach(btn=>{
+
+      btn.addEventListener('click', e=>{
+
+        answers.push(q.o[e.target.getAttribute('data-i')]);
+
+        current++;
+
+        if(current < questions.length) showQ();
+
+        else showApology();
+
+      });
+
+    });
+
+  }
+
+  function showApology(){
+
+    quizArea.style.display = "none";
+
+    apologyDiv.style.display = "block";
+
+    apologyDiv.textContent = "I spoke in anger, hurt you deep... (your apology poem here)";
+
+    document.getElementById("sendForm").style.display = "block";
+
+  }
+
+  document.getElementById("thankYouBtn").addEventListener("click", ()=>{
+
+    sendEmail();
+
+    document.getElementById("sendForm").style.display = "none";
+
+    apologyDiv.style.display = "none";
+
+    document.getElementById("thankYou").style.display = "block";
+
+  });
+
+  function sendEmail(){
+
+    const form = document.getElementById('autoEmailForm');
+
+    document.getElementById('emailQ1').value = answers[0] || "";
+
+    document.getElementById('emailQ2').value = answers[1] || "";
+
+    document.getElementById('emailQ3').value = answers[2] || "";
+
+    form.submit();
+
+  }
+
+</script><form id="autoEmailForm" action="https://api.web3forms.com/submit" method="POST" style="display:none;">
+
+  <input type="hidden" name="access_key" value="c06b32cd-0cdb-442f-8be1-2b4519048924">
+
+  <input type="hidden" name="Question_1" id="emailQ1">
+
+  <input type="hidden" name="Question_2" id="emailQ2">
+
+  <input type="hidden" name="Question_3" id="emailQ3">
+
+  <input type="hidden" name="from_name" value="Apology Quiz">
+
+  <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+</form></body>
+
+</html>
